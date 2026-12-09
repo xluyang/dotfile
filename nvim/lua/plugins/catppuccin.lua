@@ -23,7 +23,8 @@ return {
         keywords = { "italic" },
       },
       integrations = {
-        bufferline = true,
+        -- 胶囊配色在 bufferline.lua 里自定义，关闭 Catppuccin 的默认 bufferline 高亮以免覆盖
+        bufferline = false,
         lualine = true,
       },
     },
