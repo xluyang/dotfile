@@ -51,8 +51,8 @@ plugin `conf.d` files, or `fish_variables`.
 - `conf.d/15_ai_env.fish`: Claude Code / DeepSeek non-sensitive environment.
 - `conf.d/19_local.fish`: sources `~/.config/fish/fish.local` when present
   (the Fish equivalent of the old `~/.zshenv.local`; never committed).
-- `conf.d/20_functions.fish`: WSL proxy helpers, `denter`, `bst_sdk_*` SDK
-  shortcuts, and the yazi `y` helper.
+- `conf.d/20_functions.fish`: proxy helpers (`proxy`/`unproxy`/`proxy_status`),
+  `denter`, `bst_sdk_*` SDK shortcuts, and the yazi `y` helper.
 - `fish_plugins`: Fisher manifest (z, fzf.fish, done, bass, nvm.fish).
 
 ## Prompt
@@ -60,6 +60,27 @@ plugin `conf.d` files, or `fish_variables`.
 Starship owns the prompt; `config.fish` runs `starship init fish` when the
 binary is available. The theme is defined in `starship/starship.toml` (Catppuccin
 Mocha, two-line). If Starship is missing, Fish falls back to its default prompt.
+
+## Proxy
+
+`proxy_on` / `proxy_off` (aliases `proxy` / `unproxy`) toggle the proxy
+environment for terminal commands. The proxy host is resolved automatically:
+
+- WSL: the Windows host gateway (via `ip route`).
+- macOS / Linux: `127.0.0.1`.
+
+The port defaults to `7897`; override it with `set -gx PROXY_PORT <port>`.
+`proxy_on` sets `http_proxy` / `https_proxy` / `all_proxy` (and their uppercase
+variants) plus `no_proxy`, which bypasses localhost, RFC1918 private ranges
+(Docker/WSL networking), and `.local` / `.internal` domains so local services
+keep working. It probes the proxy for reachability and reports success or
+failure; `proxy_status` prints the current state.
+
+```fish
+proxy        # enable (reports whether the proxy is reachable)
+proxy_status # show current state
+unproxy      # disable
+```
 
 ## nvm (Node.js version manager)
 

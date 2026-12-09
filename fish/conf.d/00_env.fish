@@ -35,6 +35,6 @@ end
 if test -r /proc/version; and grep -qi microsoft /proc/version
     if type -q ip
         set -l gateway (ip route 2>/dev/null | awk '/default/ {print $3; exit}')
-        test -n "$gateway"; and set -gx host_ip $gateway
+        test -n "$gateway"; and set -g host_ip $gateway
     end
 end
