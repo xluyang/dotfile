@@ -3,7 +3,7 @@
 Personal Linux/WSL development-environment configuration for Neovim, tmux,
 Fish (with Starship), Windows Terminal, and SumatraPDF.
 
-![最终配置展示](assets/showcase.png)
+![最终配置展示](assets/showcase.jpg)
 
 ## Architecture
 
